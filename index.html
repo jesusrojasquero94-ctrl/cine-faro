@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cine Faro · Cartelera y entradas en Lechería</title>
+<meta name="description" content="Cartelera de hoy, compra de entradas con tu butaca, combos de cotufas y salas FARO MAX, 4D y VIP en Lechería. Demo de Qiu Agency.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Cine Faro · Tu función empieza aquí">
+<meta property="og:description" content="Elige película, butaca y combo en un minuto. Demo de Qiu Agency.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<a class="saltar" href="#cartelera">Ir a la cartelera</a>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#" aria-label="Cine Faro, inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 6h6l2 6h-10z" fill="currentColor"/><path d="M15 13h10l3 21H12z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14.2 21h11.6M13.3 28h13.4" stroke="currentColor" stroke-width="2"/><path d="M25 8l13-5v10zM15 8L2 3v10z" fill="currentColor" opacity=".35"/></svg>
+    <span>CINE<b>FARO</b></span>
+  </a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#cartelera">Cartelera</a>
+    <a href="#proximamente">Próximamente</a>
+    <a href="#confiteria">Confitería</a>
+    <a href="#salas">Salas</a>
+    <a href="#club">Faro Club</a>
+    <a href="#eventos">Eventos</a>
+  </nav>
+  <button class="boton boton-luz" data-abrir-taquilla>Comprar entradas</button>
+</header>
+
+<main>
+  <!-- Recorrido 3D guiado por el scroll -->
+  <section class="recorrido" id="recorrido" aria-label="Recorrido por la sala">
+    <div class="recorrido-fijo">
+      <canvas id="escena" aria-hidden="true"></canvas>
+      <img class="recorrido-respaldo" src="img/hero.webp" alt="" onerror="this.remove()">
+      <div class="velo"></div>
+      <div class="capitulos">
+        <div class="capitulo activo" data-desde="0" data-hasta=".2">
+          <p class="antetitulo">Cine Faro · Lechería</p>
+          <h1>Tu función<br>empieza aquí</h1>
+          <p class="bajada">Desliza y entra a la sala.</p>
+        </div>
+        <div class="capitulo" data-desde=".22" data-hasta=".42">
+          <h2>Las puertas<br>se abren</h2>
+          <p class="bajada">Entradas en el teléfono. Sin colas en taquilla.</p>
+        </div>
+        <div class="capitulo" data-desde=".45" data-hasta=".66">
+          <h2>Tu butaca<br>te espera</h2>
+          <p class="bajada">La eliges antes de salir de casa. Fila, número y vista a la pantalla.</p>
+        </div>
+        <div class="capitulo" data-desde=".69" data-hasta=".86">
+          <h2>Se apagan<br>las luces</h2>
+          <p class="bajada">Tu combo te espera en la barra exprés con tu código QR.</p>
+        </div>
+        <div class="capitulo final" data-desde=".88" data-hasta="1.01">
+          <h2 id="estreno-titulo">Marea Alta</h2>
+          <p class="bajada">Estreno en FARO MAX · hoy desde las 2:10 p. m.</p>
+          <div class="acciones">
+            <button class="boton boton-luz" data-abrir-taquilla="marea-alta">Comprar entradas</button>
+            <a class="boton boton-hueco" href="#cartelera">Ver toda la cartelera</a>
+          </div>
+        </div>
+      </div>
+      <div class="progreso" aria-hidden="true"><span id="progreso-barra"></span></div>
+      <p class="pista" id="pista" aria-hidden="true">Desliza</p>
+    </div>
+  </section>
+
+  <!-- Cartelera -->
+  <section class="bloque" id="cartelera">
+    <div class="bloque-cabeza">
+      <div>
+        <p class="antetitulo">Cartelera</p>
+        <h2 class="titulo">En cines esta semana</h2>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar">
+        <div class="dias" id="dias" role="tablist" aria-label="Día"></div>
+        <div class="formatos" id="filtro-formatos" role="group" aria-label="Formato"></div>
+      </div>
+    </div>
+    <div class="cartelera" id="lista-peliculas"></div>
+  </section>
+
+  <!-- Próximamente -->
+  <section class="bloque bloque-oscuro" id="proximamente">
+    <div class="bloque-cabeza">
+      <div>
+        <p class="antetitulo">Próximamente</p>
+        <h2 class="titulo">Aparta tu butaca antes que nadie</h2>
+      </div>
+      <p class="nota">Los miembros de Faro Club compran la preventa 24 horas antes.</p>
+    </div>
+    <div class="proximas" id="lista-proximas"></div>
+  </section>
+
+  <!-- Confitería -->
+  <section class="bloque" id="confiteria">
+    <div class="confiteria-intro">
+      <div>
+        <p class="antetitulo">Confitería</p>
+        <h2 class="titulo">Cotufas recién hechas,<br>sin hacer cola</h2>
+        <p class="texto">Agrega tu combo al comprar la entrada y retíralo en la barra exprés mostrando tu QR. En la Sala VIP te lo llevamos a la butaca.</p>
+        <button class="boton boton-luz" data-abrir-taquilla>Comprar entrada + combo</button>
+      </div>
+      <figure class="confiteria-foto">
+        <img src="img/confiteria/combo-faro.webp" alt="Cotufa gigante y dos refrescos del Combo Faro" loading="lazy" data-respaldo="cotufa">
+      </figure>
+    </div>
+    <div class="combos" id="lista-combos"></div>
+  </section>
+
+  <!-- Salas -->
+  <section class="bloque bloque-oscuro" id="salas">
+    <div class="bloque-cabeza">
+      <div>
+        <p class="antetitulo">Salas</p>
+        <h2 class="titulo">Elige cómo quieres verla</h2>
+      </div>
+    </div>
+    <div class="salas" id="lista-salas"></div>
+  </section>
+
+  <!-- Membresía -->
+  <section class="bloque" id="club">
+    <div class="bloque-cabeza centrado">
+      <div>
+        <p class="antetitulo">Faro Club</p>
+        <h2 class="titulo">Ven más, paga menos</h2>
+      </div>
+    </div>
+    <div class="planes" id="lista-planes"></div>
+  </section>
+
+  <!-- Eventos -->
+  <section class="bloque bloque-oscuro" id="eventos">
+    <div class="eventos">
+      <div>
+        <p class="antetitulo">Eventos privados</p>
+        <h2 class="titulo">Una sala entera para ti</h2>
+        <p class="texto">Cumpleaños, lanzamientos de empresa, graduaciones o la función privada de tu colegio. Elige la película o proyecta tu propio contenido.</p>
+        <ul class="lista-check">
+          <li>Salas de 60 a 220 butacas</li>
+          <li>Combos para grupos y decoración</li>
+          <li>Proyección de presentaciones y videos</li>
+        </ul>
+      </div>
+      <form class="formulario" id="form-evento">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Tipo de evento
+          <select name="tipo"><option>Cumpleaños</option><option>Empresa</option><option>Colegio</option><option>Otro</option></select>
+        </label>
+        <div class="dos">
+          <label>Fecha<input type="date" name="fecha" required></label>
+          <label>Personas<input type="number" name="personas" min="10" max="220" value="40" required></label>
+        </div>
+        <button class="boton boton-luz" type="submit">Pedir cotización por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Ubicación y preguntas -->
+  <section class="bloque" id="visita">
+    <div class="visita">
+      <div>
+        <p class="antetitulo">Visítanos</p>
+        <h2 class="titulo">Cine Faro, Lechería</h2>
+        <p class="texto" id="direccion"></p>
+        <p class="texto" id="horario"></p>
+        <a class="boton boton-hueco" id="whatsapp-general" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+      <div class="preguntas">
+        <details><summary>¿Cómo pago?</summary><p>Pago Móvil, Zelle, tarjeta de débito o crédito, o en efectivo en taquilla hasta 30 minutos antes de la función.</p></details>
+        <details><summary>¿Tengo que imprimir la entrada?</summary><p>No. Muestra el QR en tu teléfono en la entrada de la sala y en la barra exprés.</p></details>
+        <details><summary>¿Puedo cambiar de función?</summary><p>Sí, hasta 2 horas antes, sin costo, desde el enlace que te llega por WhatsApp.</p></details>
+        <details><summary>¿Los niños pagan?</summary><p>Los menores de 2 años entran gratis en brazos. De 2 a 11 años pagan la entrada de niño.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><b>Esto es una demostración.</b> Las películas, horarios, precios y pagos son inventados: no se venden entradas ni se procesan pagos. Las imágenes son recreaciones generadas con inteligencia artificial.</p>
+  <p>Sitio desarrollado por <a href="https://qiuagency.com" target="_blank" rel="noopener">Qiu Agency</a>, de Qiu Capital Group C.A. RIF: J508801920.</p>
+</footer>
+
+<!-- Taquilla -->
+<dialog class="taquilla" id="taquilla" aria-labelledby="taquilla-titulo">
+  <div class="taquilla-caja">
+    <header class="taquilla-cabeza">
+      <div>
+        <p class="antetitulo" id="taquilla-paso-nombre">Paso 1 de 5</p>
+        <h2 id="taquilla-titulo">Elige tu función</h2>
+      </div>
+      <button class="cerrar" id="taquilla-cerrar" aria-label="Cerrar">×</button>
+    </header>
+    <ol class="pasos" id="pasos" aria-hidden="true">
+      <li>Función</li><li>Butacas</li><li>Combos</li><li>Pago</li><li>Listo</li>
+    </ol>
+    <div class="taquilla-cuerpo">
+      <div class="taquilla-paso" id="taquilla-contenido"></div>
+      <aside class="resumen" id="resumen" aria-live="polite"></aside>
+    </div>
+    <footer class="taquilla-pie">
+      <button class="boton boton-hueco" id="taquilla-atras">Atrás</button>
+      <p class="total-movil" id="total-movil"></p>
+      <button class="boton boton-luz" id="taquilla-seguir">Continuar</button>
+    </footer>
+  </div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
