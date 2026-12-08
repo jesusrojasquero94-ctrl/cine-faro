@@ -27,6 +27,8 @@ function tarjeta(p, dia = 0, formato = 'todos', conHoras = true) {
 const PAGINAS = {
   inicio() {
     $('#hoy').innerHTML = PELICULAS.slice(0, 4).map((p) => tarjeta(p)).join('');
+    const frases = [...PROMOS.map((p) => p.titulo), ...PELICULAS.filter((p) => p.estreno).map((p) => `Estreno: ${p.titulo}`)];
+    $('#cinta').innerHTML = `<div class="cinta-pista">${[...frases, ...frases].map((f) => `<span>${esc(f)}</span>`).join('')}</div>`;
     $('#salas-inicio').innerHTML = SALAS.map((s) => `<a class="sala" href="salas.html#${s.id}">
       ${foto({ archivo: s.foto, ancho: 700, paleta: ['#120a0e', '#5a1424', '#ffb547'], alt: s.nombre })}
       <div class="info"><h3>${esc(s.nombre)}</h3><p>${esc(s.detalle)}</p></div></a>`).join('');
@@ -137,3 +139,4 @@ const PAGINAS = {
 };
 
 PAGINAS[pagina]?.();
+import('./movimiento.js');
