@@ -12,18 +12,11 @@ Es una demostración. Las películas, horarios, precios y pagos son inventados; 
 - `js/escena.js`: escena three.js del recorrido. Si el teléfono no tiene WebGL o pide menos movimiento, se muestra una portada fija.
 - Las reservas de prueba se envían al WhatsApp de QIU (`SALA.whatsapp`). En cada cliente va su número.
 
-## Imágenes (Higgsfield)
-Si falta una imagen, el sitio dibuja un afiche con los colores de la película, así que se puede publicar sin ellas. Para colocarlas, guárdalas en WebP con estos nombres:
+## Páginas
+`index.html` (recorrido 3D), `cartelera.html`, `pelicula.html?id=…`, `confiteria.html`, `salas.html`, `promociones.html`, `club.html`, `eventos.html`, `contacto.html`. La barra, el pie y la taquilla salen de `js/comun.js` y `js/taquilla.js`; el contenido de cada página, de `js/paginas.js`.
 
-| Archivo | Qué es | Formato |
-|---|---|---|
-| `img/pantalla.webp` | Lo que se ve en la pantalla al final del recorrido | 16:9, 1600 px |
-| `img/hero.webp` | Portada fija para teléfonos sin 3D | 16:9 |
-| `img/cartelera/<id>.webp` | Afiche de cada película (`marea-alta`, `orbita-cero`, `guardianes-del-morro`, `ruta-9`, `noches-de-bolero`, `el-ultimo-verano`) | 2:3, 800 px |
-| `img/cartelera/<id>.webp` | Próximamente (`cielo-de-cobre`, `la-casa-del-cerro`, `kilometro-cero`) | 16:10 |
-| `img/salas/<id>.webp` | `sala-max`, `sala-4d`, `sala-vip`, `sala-peques` | 3:4 |
-| `img/confiteria/<id>.webp` | `combo-faro`, `combo-pareja`, `combo-nino`, `cotufa-caramelo`, `tequenos`, `nachos`, `refresco`, `agua` | 1:1 |
-| `img/og.jpg` | Vista previa al compartir el enlace | 1200 × 630 |
+## Imágenes (Higgsfield)
+Todas las fotos se generaron con Higgsfield (Nano Banana Pro) en la cuenta de QIU. En `js/datos.js` cada película, obra o sala tiene el nombre de su archivo (`hf_…`); el sitio las pide redimensionadas en WebP al servicio de imágenes de Higgsfield. Si una foto no carga, se dibuja un afiche de respaldo con la paleta de la película u obra. No borres esas imágenes de la biblioteca de Higgsfield: el sitio las usa.
 
 ## Publicación
 GitHub Pages desde la rama `main`. Dominio en `CNAME`; en GoDaddy, registro CNAME `cine` → `jesusrojasquero94-ctrl.github.io`.
