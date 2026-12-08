@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartelera · Cine Faro</title>
+<meta name="claude:search" content="Sitio de cine multipágina con recorrido 3D, cartelera por día y formato, ficha de cada película, confitería, salas FARO MAX, 4D y VIP, promociones, membresía y compra de entradas con butacas y QR. Oscuro con luz ámbar.">
+<meta name="description" content="Películas en cartelera esta semana en Cine Faro, Lechería: horarios por día y formato 2D, 3D, FARO MAX, 4D y VIP.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Cartelera · Cine Faro">
+<meta property="og:description" content="Películas en cartelera esta semana en Cine Faro, Lechería: horarios por día y formato 2D, 3D, FARO MAX, 4D y VIP.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="stylesheet" href="css/estilo.css">
+
+</head>
+<body data-pagina="cartelera">
+<main id="contenido">
+<section class="bloque bloque-primero">
+  <div class="bloque-cabeza">
+    <div><p class="antetitulo">Cartelera</p><h1 class="titulo">En cines esta semana</h1></div>
+    <div class="filtros" role="group" aria-label="Filtrar"><div class="dias" id="dias" role="tablist" aria-label="Día"></div><div class="formatos" id="filtro-formatos" role="group" aria-label="Formato"></div></div>
+  </div>
+  <div class="cartelera" id="lista-peliculas"></div>
+</section>
+<section class="bloque bloque-oscuro" id="proximamente">
+  <div class="bloque-cabeza"><div><p class="antetitulo">Próximamente</p><h2 class="titulo">Aparta tu butaca antes que nadie</h2></div><p class="nota">Los miembros de Faro Club compran la preventa 24 horas antes.</p></div>
+  <div class="proximas" id="lista-proximas"></div>
+</section>
+</main>
+<script type="module" src="js/paginas.js"></script>
+</body>
+</html>

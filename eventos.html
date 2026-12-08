@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos privados · Cine Faro</title>
+<meta name="claude:search" content="Sitio de cine multipágina con recorrido 3D, cartelera por día y formato, ficha de cada película, confitería, salas FARO MAX, 4D y VIP, promociones, membresía y compra de entradas con butacas y QR. Oscuro con luz ámbar.">
+<meta name="description" content="Alquila una sala de Cine Faro para cumpleaños, empresas, colegios y lanzamientos.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Eventos privados · Cine Faro">
+<meta property="og:description" content="Alquila una sala de Cine Faro para cumpleaños, empresas, colegios y lanzamientos.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="stylesheet" href="css/estilo.css">
+
+</head>
+<body data-pagina="eventos">
+<main id="contenido">
+<section class="cabecera">
+  <div class="cabecera-foto" id="eventos-foto"></div>
+  <div class="cabecera-texto"><p class="antetitulo">Eventos privados</p><h1 class="titulo">Una sala entera<br>para ti</h1><p class="bajada">Cumpleaños, empresas, colegios y lanzamientos, con tu película o tu propio contenido.</p></div>
+</section>
+<section class="bloque">
+  <div class="dos-columnas arriba">
+    <div><h2 class="titulo">Lo que incluye</h2>
+      <ul class="lista-check"><li>Salas de 24 a 220 butacas</li><li>Combos para grupos y decoración</li><li>Proyección de presentaciones y videos</li><li>Cine al aire libre en la terraza para eventos especiales</li><li>Factura para empresas</li></ul></div>
+    <form class="formulario" id="form-evento">
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Tipo de evento<select name="tipo"><option>Cumpleaños</option><option>Empresa</option><option>Colegio</option><option>Lanzamiento</option><option>Otro</option></select></label>
+      <div class="dos"><label>Fecha<input type="date" name="fecha" required></label><label>Personas<input type="number" name="personas" min="10" max="220" value="40" required></label></div>
+      <button class="boton boton-luz" type="submit">Pedir cotización por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<script type="module" src="js/paginas.js"></script>
+</body>
+</html>

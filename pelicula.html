@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Película · Cine Faro</title>
+<meta name="claude:search" content="Sitio de cine multipágina con recorrido 3D, cartelera por día y formato, ficha de cada película, confitería, salas FARO MAX, 4D y VIP, promociones, membresía y compra de entradas con butacas y QR. Oscuro con luz ámbar.">
+<meta name="description" content="Ficha de la película, sinopsis, reparto y funciones por día y formato en Cine Faro.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Película · Cine Faro">
+<meta property="og:description" content="Ficha de la película, sinopsis, reparto y funciones por día y formato en Cine Faro.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="stylesheet" href="css/estilo.css">
+
+</head>
+<body data-pagina="pelicula">
+<main id="contenido">
+<section class="peli-hero">
+  <div class="peli-fondo" id="peli-fondo" aria-hidden="true"></div>
+  <div class="peli-contenido">
+    <div class="afiche peli-afiche" id="peli-afiche"></div>
+    <div id="peli-info"></div>
+  </div>
+</section>
+<section class="bloque">
+  <div class="dos-columnas arriba">
+    <div><p class="antetitulo">Funciones</p><h2 class="titulo">Elige día y hora</h2>
+      <div class="dias izquierda" id="peli-dias" role="tablist" aria-label="Día"></div>
+      <div id="peli-funciones" class="funciones"></div></div>
+    <div><p class="antetitulo">Sobre la película</p><p class="texto" id="peli-detalle"></p>
+      <p class="nota">Al tocar una hora eliges tus butacas, agregas combos y pagas. La entrada te llega por WhatsApp.</p></div>
+  </div>
+</section>
+<section class="bloque bloque-oscuro">
+  <div class="bloque-cabeza"><div><p class="antetitulo">También en cartelera</p><h2 class="titulo">Otras películas</h2></div><a class="boton boton-hueco" href="cartelera.html">Toda la cartelera</a></div>
+  <div class="cartelera" id="otras"></div>
+</section>
+</main>
+<script type="module" src="js/paginas.js"></script>
+</body>
+</html>

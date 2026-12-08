@@ -1,12 +1,31 @@
 // Cine Faro · datos de la demo. Películas, precios y combos inventados.
 // Para un cliente real se cambia este archivo (o se conecta a su sistema de taquilla).
 
+// Imágenes generadas con Higgsfield (Nano Banana Pro). Se sirven redimensionadas en WebP.
+const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3KKbbKCHoIoKVE878Rigng0b1Wf/';
+export const img = (archivo, ancho = 900) => archivo
+  ? `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(HF + archivo + '.png')}&w=${ancho}&q=80`
+  : '';
+
+export const FOTOS = {
+  pantalla: 'hf_20261207_214035_83960d45-1ed9-4ce2-b64d-9006674c3bf6',
+  sala: 'hf_20261207_213937_52091dd4-c49e-4ac7-87bd-e28131171842',
+  fachada: 'hf_20261207_214101_71f295fd-6d36-46b5-a3ee-12ce1c4fa0e1',
+  exterior: 'hf_20261207_213337_176ae6b3-5f02-4434-a090-180ae6cfd4d1',
+  pareja: 'hf_20261207_213941_40f5e6a0-9cb7-4403-a857-aeedbc8e886c',
+  terraza: 'hf_20261207_213946_1b8843cd-9138-4d79-9ff3-a2c1d5b9c067',
+  cotufas: 'hf_20261207_213923_2bf2fe81-5108-4b3a-a4a5-583325da8bd0',
+  confiteria: 'hf_20261208_142554_069674e4-516c-46df-ac23-4d654fdadcae',
+  tequenos: 'hf_20261208_142554_069674e4-516c-46df-ac23-4d654fdadcae',
+};
+
 export const SALA = {
   nombre: 'Cine Faro',
   ciudad: 'Lechería, Anzoátegui',
   direccion: 'Av. Principal de Lechería, nivel Cine',
   whatsapp: '584248831167', // número de QIU para la demo; en cada cliente va el suyo
   horario: 'Todos los días de 12:00 m. a 11:30 p. m.',
+  telefono: '0281 000 0000',
 };
 
 // Precios por tipo de entrada y recargo por formato (USD)
@@ -26,103 +45,100 @@ export const FORMATOS = {
 
 export const PELICULAS = [
   {
-    id: 'marea-alta',
-    titulo: 'Marea Alta',
-    genero: 'Suspenso',
-    duracion: 124,
-    clasif: '+14',
-    idioma: 'Español',
+    id: 'marea-alta', titulo: 'Marea Alta', genero: 'Suspenso', duracion: 124, clasif: '+14', idioma: 'Español',
+    direccion: 'Valeria Sotillo', reparto: 'Andrea Lugo, Tomás Rivero, Inés Marcano',
     sinopsis: 'Una tormenta deja incomunicada la isla de La Borracha. Cuatro pescadores descubren que no están solos en el faro.',
-    formatos: ['2D', 'MAX'],
-    horas: ['2:10 p. m.', '4:50 p. m.', '7:30 p. m.', '10:05 p. m.'],
-    paleta: ['#0d2b45', '#2e6f8e', '#e6c88a'],
-    estreno: true,
+    detalle: 'Rodada entre Lechería y el Parque Nacional Mochima, Marea Alta mezcla el suspenso psicológico con la leyenda del farero que nunca dejó la isla. Cada noche la marea sube un poco más, y con ella, los secretos del pueblo.',
+    formatos: ['2D', 'MAX'], horas: ['2:10 p. m.', '4:50 p. m.', '7:30 p. m.', '10:05 p. m.'],
+    paleta: ['#0d2b45', '#2e6f8e', '#e6c88a'], estreno: true,
+    foto: 'hf_20261207_214048_1013f940-5197-4c8b-b04b-281384c633d0',
   },
   {
-    id: 'orbita-cero',
-    titulo: 'Órbita Cero',
-    genero: 'Ciencia ficción',
-    duracion: 138,
-    clasif: '+12',
-    idioma: 'Subtitulada',
+    id: 'orbita-cero', titulo: 'Órbita Cero', genero: 'Ciencia ficción', duracion: 138, clasif: '+12', idioma: 'Subtitulada',
+    direccion: 'Marcos Ibarra', reparto: 'Elena Duarte, Kenji Aoki, Samuel Pérez',
     sinopsis: 'La última tripulación de una estación orbital tiene once minutos para decidir quién vuelve a la Tierra.',
-    formatos: ['MAX', '4D', '2D'],
-    horas: ['1:30 p. m.', '4:20 p. m.', '7:10 p. m.', '9:55 p. m.'],
-    paleta: ['#0a0a1f', '#3b2a8c', '#ff7a3d'],
-    estreno: true,
+    detalle: 'Un thriller en tiempo casi real, pensado para verse en pantalla gigante. En FARO MAX y FARO 4D la butaca se mueve con cada maniobra de la estación.',
+    formatos: ['MAX', '4D', '2D'], horas: ['1:30 p. m.', '4:20 p. m.', '7:10 p. m.', '9:55 p. m.'],
+    paleta: ['#0a0a1f', '#3b2a8c', '#ff7a3d'], estreno: true,
+    foto: 'hf_20261208_141033_ea34ce47-9139-4790-8b5a-cc64ae9dbc1c',
   },
   {
-    id: 'guardianes-del-morro',
-    titulo: 'Los Guardianes del Morro',
-    genero: 'Animación · Familiar',
-    duracion: 98,
-    clasif: 'TP',
-    idioma: 'Doblada',
-    sinopsis: 'Un pelícano curioso y una tortuga sin miedo tienen que salvar la bahía antes de la Feria del Mar.',
-    formatos: ['3D', '2D'],
-    horas: ['12:20 p. m.', '2:30 p. m.', '4:40 p. m.', '6:50 p. m.'],
+    id: 'guardianes-del-morro', titulo: 'Los Guardianes del Morro', genero: 'Animación · Familiar', duracion: 98, clasif: 'TP', idioma: 'Doblada',
+    direccion: 'Estudio Cayena', reparto: 'Voces de Lucía Fermín, Pablo Rondón',
+    sinopsis: 'Una niña pescadora y un banco de peces luminosos tienen que salvar la bahía antes de la Feria del Mar.',
+    detalle: 'Una aventura animada inspirada en la bahía de Pozuelos y el Cerro El Morro, con canciones originales y un mensaje sobre cuidar el mar.',
+    formatos: ['3D', '2D'], horas: ['12:20 p. m.', '2:30 p. m.', '4:40 p. m.', '6:50 p. m.'],
     paleta: ['#0f6e7a', '#f2b84b', '#f26b5b'],
+    foto: 'hf_20261207_215106_c2b224ef-6b16-4b0c-8904-88ce0d033b4a',
   },
   {
-    id: 'ruta-9',
-    titulo: 'Ruta 9',
-    genero: 'Acción',
-    duracion: 116,
-    clasif: '+16',
-    idioma: 'Subtitulada',
+    id: 'ruta-9', titulo: 'Ruta 9', genero: 'Acción', duracion: 116, clasif: '+16', idioma: 'Subtitulada',
+    direccion: 'Diego Albornoz', reparto: 'Rafael Medina, Carla Ugueto',
     sinopsis: 'Un transportista acepta un último viaje por la carretera de oriente. La carga no es lo que le dijeron.',
-    formatos: ['2D', '4D'],
-    horas: ['3:00 p. m.', '5:40 p. m.', '8:20 p. m.', '10:45 p. m.'],
+    detalle: 'Persecuciones nocturnas, lluvia y neón en una carretera costera. En FARO 4D sentirás cada curva.',
+    formatos: ['2D', '4D'], horas: ['3:00 p. m.', '5:40 p. m.', '8:20 p. m.', '10:45 p. m.'],
     paleta: ['#1a1a1a', '#b3261e', '#f5d76e'],
+    foto: 'hf_20261207_214052_b8ef9727-a940-4fd8-bf40-c0fd97b7eebf',
   },
   {
-    id: 'noches-de-bolero',
-    titulo: 'Noches de Bolero',
-    genero: 'Romance · Música',
-    duracion: 109,
-    clasif: '+12',
-    idioma: 'Español',
+    id: 'noches-de-bolero', titulo: 'Noches de Bolero', genero: 'Romance · Música', duracion: 109, clasif: '+12', idioma: 'Español',
+    direccion: 'Gabriela Torrealba', reparto: 'Mariana Ochoa, Luis Fernández',
     sinopsis: 'Una cantante de hotel en Puerto La Cruz recibe una carta de 1975 que cambia la historia de su familia.',
-    formatos: ['2D', 'VIP'],
-    horas: ['3:30 p. m.', '6:15 p. m.', '9:00 p. m.'],
+    detalle: 'Big band, pistas de baile y boleros clásicos reinterpretados. Ideal para la Sala VIP, con servicio en la butaca.',
+    formatos: ['2D', 'VIP'], horas: ['3:30 p. m.', '6:15 p. m.', '9:00 p. m.'],
     paleta: ['#3a0d1f', '#a8324a', '#f0c987'],
+    foto: 'hf_20261207_214137_f0427ba2-33de-4c70-bf90-17b02b833d64',
   },
   {
-    id: 'el-ultimo-verano',
-    titulo: 'El Último Verano',
-    genero: 'Comedia',
-    duracion: 102,
-    clasif: '+12',
-    idioma: 'Español',
+    id: 'el-ultimo-verano', titulo: 'El Último Verano', genero: 'Comedia', duracion: 102, clasif: '+12', idioma: 'Español',
+    direccion: 'Andrés Pacheco', reparto: 'Jorge Silva, Verónica Arias, Beto Marín',
     sinopsis: 'Tres amigos de toda la vida alquilan la misma casa de playa en Lechería. Ninguno sabe que los otros dos la vendieron.',
-    formatos: ['2D', 'VIP'],
-    horas: ['1:00 p. m.', '5:10 p. m.', '7:40 p. m.', '10:20 p. m.'],
+    detalle: 'Una comedia de enredos con el atardecer de la bahía como cuarto protagonista.',
+    formatos: ['2D', 'VIP'], horas: ['1:00 p. m.', '5:10 p. m.', '7:40 p. m.', '10:20 p. m.'],
     paleta: ['#0b5394', '#f6b26b', '#fff2cc'],
+    foto: 'hf_20261207_214035_83960d45-1ed9-4ce2-b64d-9006674c3bf6',
   },
 ];
 
 export const PROXIMAMENTE = [
-  { id: 'cielo-de-cobre', titulo: 'Cielo de Cobre', fecha: '18 de diciembre', genero: 'Aventura', paleta: ['#2b1406', '#b8642d', '#f7d08a'], preventa: true },
-  { id: 'la-casa-del-cerro', titulo: 'La Casa del Cerro', fecha: '25 de diciembre', genero: 'Terror', paleta: ['#050505', '#3d3d3d', '#c7c7c7'], preventa: true },
-  { id: 'kilometro-cero', titulo: 'Kilómetro Cero', fecha: '8 de enero', genero: 'Drama', paleta: ['#13293d', '#006494', '#e8f1f2'] },
+  { id: 'cielo-de-cobre', titulo: 'Cielo de Cobre', fecha: '18 de diciembre', genero: 'Aventura', paleta: ['#2b1406', '#b8642d', '#f7d08a'], preventa: true, foto: 'hf_20261207_214110_34c11d08-9b00-468d-842e-ae1e10fcbf60' },
+  { id: 'la-casa-del-cerro', titulo: 'La Casa del Cerro', fecha: '25 de diciembre', genero: 'Terror', paleta: ['#050505', '#3d3d3d', '#c7c7c7'], preventa: true, foto: 'hf_20261207_214106_5880e919-7e99-41b4-b81f-0e78640f3e2d' },
 ];
 
+// Confitería por categorías
 export const COMBOS = [
-  { id: 'combo-faro', nombre: 'Combo Faro', detalle: 'Cotufa gigante + 2 refrescos grandes', precio: 9, img: 'combo-faro', destacado: true },
-  { id: 'combo-pareja', nombre: 'Combo Pareja', detalle: 'Cotufa grande + 2 refrescos + 2 chocolates', precio: 11, img: 'combo-pareja' },
-  { id: 'combo-nino', nombre: 'Combo Peque', detalle: 'Cotufa pequeña + jugo + sorpresa', precio: 5, img: 'combo-nino' },
-  { id: 'cotufa-caramelo', nombre: 'Cotufa de caramelo', detalle: 'Grande, recién hecha', precio: 4.5, img: 'cotufa-caramelo' },
-  { id: 'tequenos', nombre: 'Tequeños', detalle: '6 unidades con salsa de la casa', precio: 4, img: 'tequenos' },
-  { id: 'nachos', nombre: 'Nachos con queso', detalle: 'Con jalapeños aparte', precio: 4, img: 'nachos' },
-  { id: 'refresco', nombre: 'Refresco grande', detalle: 'Recarga gratis en la sala', precio: 2.5, img: 'refresco' },
-  { id: 'agua', nombre: 'Agua mineral', detalle: '600 ml', precio: 1.5, img: 'agua' },
+  { id: 'combo-faro', cat: 'Combos', nombre: 'Combo Faro', detalle: 'Cotufa gigante + 2 refrescos grandes', precio: 9, destacado: true },
+  { id: 'combo-pareja', cat: 'Combos', nombre: 'Combo Pareja', detalle: 'Cotufa grande + 2 refrescos + 2 chocolates', precio: 11 },
+  { id: 'combo-nino', cat: 'Combos', nombre: 'Combo Peque', detalle: 'Cotufa pequeña + jugo + sorpresa', precio: 5 },
+  { id: 'combo-familia', cat: 'Combos', nombre: 'Combo Familia', detalle: '2 cotufas grandes + 4 refrescos + tequeños', precio: 18 },
+  { id: 'cotufa-salada', cat: 'Cotufas', nombre: 'Cotufa salada', detalle: 'Pequeña, mediana o gigante', precio: 3 },
+  { id: 'cotufa-caramelo', cat: 'Cotufas', nombre: 'Cotufa de caramelo', detalle: 'Grande, recién hecha', precio: 4.5 },
+  { id: 'cotufa-mixta', cat: 'Cotufas', nombre: 'Cotufa mixta', detalle: 'Mitad salada, mitad caramelo', precio: 4.5 },
+  { id: 'tequenos', cat: 'Antojos', nombre: 'Tequeños', detalle: '6 unidades con salsa de la casa', precio: 4 },
+  { id: 'nachos', cat: 'Antojos', nombre: 'Nachos con queso', detalle: 'Con jalapeños aparte', precio: 4 },
+  { id: 'perro-caliente', cat: 'Antojos', nombre: 'Perro caliente', detalle: 'Con papitas, salsas y queso', precio: 3.5 },
+  { id: 'refresco', cat: 'Bebidas', nombre: 'Refresco grande', detalle: 'Recarga gratis en la sala', precio: 2.5 },
+  { id: 'malta', cat: 'Bebidas', nombre: 'Malta', detalle: 'Bien fría', precio: 1.5 },
+  { id: 'agua', cat: 'Bebidas', nombre: 'Agua mineral', detalle: '600 ml', precio: 1.5 },
+  { id: 'chocolate', cat: 'Dulces', nombre: 'Chocolate', detalle: 'Barra de cacao venezolano', precio: 2 },
+  { id: 'gomitas', cat: 'Dulces', nombre: 'Gomitas', detalle: 'Bolsa surtida', precio: 2 },
 ];
+export const EMOJI = { Combos: '🍿', Cotufas: '🍿', Antojos: '🧀', Bebidas: '🥤', Dulces: '🍫' };
 
 export const SALAS = [
-  { id: 'max', nombre: 'FARO MAX', detalle: 'Pantalla de pared a pared, sonido envolvente y butacas en estadio.', img: 'sala-max' },
-  { id: '4d', nombre: 'FARO 4D', detalle: 'Butacas con movimiento, viento, agua y aromas sincronizados con la película.', img: 'sala-4d' },
-  { id: 'vip', nombre: 'Sala VIP', detalle: 'Butacas reclinables, mantas y servicio de confitería en tu asiento.', img: 'sala-vip' },
-  { id: 'kids', nombre: 'Sala Peques', detalle: 'Luz tenue, volumen moderado y un área de juego para la espera.', img: 'sala-peques' },
+  { id: 'max', nombre: 'FARO MAX', detalle: 'Pantalla de pared a pared, sonido envolvente de 64 canales y butacas en estadio.', datos: ['Pantalla de 18 m', '220 butacas', '+$3 por entrada'], foto: 'hf_20261207_214123_064f7eed-47a4-48fc-9993-7e57123914ff' },
+  { id: '4d', nombre: 'FARO 4D', detalle: 'Butacas con movimiento, viento, agua y aromas sincronizados con la película.', datos: ['12 efectos', '96 butacas', '+$4 por entrada'], foto: 'hf_20261208_141255_d4c6c37d-da99-4835-b3fe-10c0507ba2fb' },
+  { id: 'vip', nombre: 'Sala VIP', detalle: 'Butacas reclinables de cuero, mantas y servicio de confitería en tu asiento.', datos: ['24 butacas', 'Mesero en sala', '+$5 por entrada'], foto: 'hf_20261207_214128_bce5a292-2e38-424f-af45-e977fee836b2' },
+  { id: 'peques', nombre: 'Sala Peques', detalle: 'Luz tenue, volumen moderado y puffs de colores para los más pequeños.', datos: ['Funciones de 12 a 6 p. m.', 'Área de juego', 'Sin recargo'], foto: 'hf_20261208_141438_a02c7723-9da5-4e01-a25a-0cf3142a0d6b' },
+];
+
+export const PROMOS = [
+  { titulo: 'Martes de 2 × 1', detalle: 'Todas las entradas 2D al 2 × 1, todo el día.', dia: 'Martes' },
+  { titulo: 'Miércoles de combo', detalle: 'Combo Faro a $6 con cualquier entrada.', dia: 'Miércoles' },
+  { titulo: 'Matiné en familia', detalle: 'Funciones antes de las 3 p. m.: niños a $3.', dia: 'Fines de semana' },
+  { titulo: 'Tu cumpleaños en el cine', detalle: 'Cotufa gratis el día de tu cumpleaños con Faro Club.', dia: 'Todo el año' },
+  { titulo: 'Estudiantes', detalle: '20 % con carnet vigente de lunes a jueves.', dia: 'Lunes a jueves' },
+  { titulo: 'Empresas', detalle: 'Entradas corporativas y funciones privadas con factura.', dia: 'Bajo pedido' },
 ];
 
 export const MEMBRESIAS = [

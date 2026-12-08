@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confitería · Cine Faro</title>
+<meta name="claude:search" content="Sitio de cine multipágina con recorrido 3D, cartelera por día y formato, ficha de cada película, confitería, salas FARO MAX, 4D y VIP, promociones, membresía y compra de entradas con butacas y QR. Oscuro con luz ámbar.">
+<meta name="description" content="Menú de la confitería de Cine Faro: combos de cotufas, tequeños, nachos, bebidas y dulces. Pide al comprar tu entrada.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Confitería · Cine Faro">
+<meta property="og:description" content="Menú de la confitería de Cine Faro: combos de cotufas, tequeños, nachos, bebidas y dulces. Pide al comprar tu entrada.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="stylesheet" href="css/estilo.css">
+
+</head>
+<body data-pagina="confiteria">
+<main id="contenido">
+<section class="cabecera">
+  <div class="cabecera-foto" id="confi-foto"></div>
+  <div class="cabecera-texto"><p class="antetitulo">Confitería</p><h1 class="titulo">Cotufas recién hechas,<br>sin hacer cola</h1><p class="bajada">Pide tu combo al comprar la entrada y retíralo en la barra exprés con tu QR.</p></div>
+</section>
+<section class="bloque">
+  <div class="bloque-cabeza"><div><p class="antetitulo">Menú</p><h2 class="titulo">Para acompañar la función</h2></div><div class="formatos" id="confi-cats" role="group" aria-label="Categoría"></div></div>
+  <div class="combos" id="lista-combos"></div>
+</section>
+<section class="bloque bloque-oscuro">
+  <div class="bloque-cabeza centrado"><div><p class="antetitulo">Barra exprés</p><h2 class="titulo">Así de fácil</h2></div></div>
+  <ol class="pasos-grandes">
+    <li><b>Compra tu entrada</b><span>En la web o en el teléfono, eliges película y butacas.</span></li>
+    <li><b>Agrega tu combo</b><span>En el paso de combos eliges lo que quieras comer.</span></li>
+    <li><b>Muestra tu QR</b><span>En la barra exprés te lo entregan sin hacer la cola.</span></li>
+  </ol>
+  <p class="centrado"><button class="boton boton-luz" data-abrir-taquilla>Comprar entrada + combo</button></p>
+</section>
+</main>
+<script type="module" src="js/paginas.js"></script>
+</body>
+</html>

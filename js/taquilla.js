@@ -1,136 +1,38 @@
-// Cine Faro · cartelera, secciones y taquilla
-import { SALA, ENTRADAS, FORMATOS, PELICULAS, PROXIMAMENTE, COMBOS, SALAS, MEMBRESIAS, PLANO } from './datos.js';
+// Cine Faro · taquilla compartida por todas las páginas (función, butacas, combos, pago y entrada con QR)
+import { SALA, ENTRADAS, FORMATOS, PELICULAS, COMBOS, PLANO, EMOJI } from './datos.js';
+import { $, $$, esc, usd, foto } from './comun.js';
 import qrcode from '../vendor/qrcode.mjs';
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const usd = (n) => '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
-const EMOJI = { 'combo-faro': '🍿', 'combo-pareja': '🍿', 'combo-nino': '🧃', 'cotufa-caramelo': '🍯', tequenos: '🧀', nachos: '🌮', refresco: '🥤', agua: '💧' };
-
-// ---------- Imágenes con respaldo ----------
-// Si una foto de Higgsfield todavía no está en la carpeta img/, se dibuja un afiche con los colores de la película.
-function afiche({ src, titulo, sub = '', paleta = ['#111', '#333', '#999'], alt, perezosa = true }) {
-  const estilo = `--c1:${paleta[0]};--c2:${paleta[1]};--c3:${paleta[2]}`;
-  return `<img src="${src}" alt="${esc(alt || titulo)}" ${perezosa ? 'loading="lazy"' : ''} data-titulo="${esc(titulo)}" data-sub="${esc(sub)}" data-estilo="${estilo}">`;
-}
-document.addEventListener('error', (e) => {
-  const img = e.target;
-  if (!(img instanceof HTMLImageElement)) return;
-  if (img.dataset.titulo !== undefined) {
-    const d = document.createElement('div');
-    d.className = 'afiche-generado';
-    d.setAttribute('style', img.dataset.estilo);
-    d.setAttribute('role', 'img');
-    d.setAttribute('aria-label', img.alt);
-    d.innerHTML = `${img.dataset.titulo ? `<span>${esc(img.dataset.titulo)}</span>` : ''}${img.dataset.sub ? `<em>${esc(img.dataset.sub)}</em>` : ''}`;
-    img.replaceWith(d);
-  } else if (img.dataset.respaldo) {
-    const d = document.createElement('div');
-    d.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;font-size:120px';
-    d.textContent = '🍿';
-    img.replaceWith(d);
-  }
-}, true);
-
 // ---------- Fechas y horas ----------
-const DIAS_SEM = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-const DIAS = Array.from({ length: 5 }, (_, i) => {
+export const DIAS_SEM = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+export const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+export const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+export const DIAS = Array.from({ length: 5 }, (_, i) => {
   const d = new Date(hoy); d.setDate(d.getDate() + i);
   return { i, fecha: d, corto: i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : DIAS_SEM[d.getDay()], num: `${d.getDate()} ${MESES[d.getMonth()]}` };
 });
-const minutos = (h) => {
+export const minutos = (h) => {
   const [hm, ampm] = h.split(' ');
   let [hh, mm] = hm.split(':').map(Number);
   if (ampm.startsWith('p') && hh !== 12) hh += 12;
   if (ampm.startsWith('a') && hh === 12) hh = 0;
   return hh * 60 + mm;
 };
-const pasada = (diaI, h) => {
+export const pasada = (diaI, h) => {
   if (diaI !== 0) return false;
   const ahora = new Date();
   return minutos(h) < ahora.getHours() * 60 + ahora.getMinutes() + 15;
 };
 // Cada película no tiene todas sus horas en todos los formatos: se reparten para que la cartelera se vea real.
-const horasDe = (peli, formato) => peli.horas.filter((_, i) => peli.formatos[i % peli.formatos.length] === formato);
-
-// ---------- Cartelera ----------
-const filtro = { dia: 0, formato: 'todos' };
-function pintarFiltros() {
-  $('#dias').innerHTML = DIAS.map((d) => `<button class="ficha" role="tab" aria-selected="${d.i === filtro.dia}" data-dia="${d.i}">${d.corto}<small>${d.num}</small></button>`).join('');
-  const formatos = ['todos', ...Object.keys(FORMATOS)];
-  $('#filtro-formatos').innerHTML = formatos.map((f) => `<button class="ficha" aria-pressed="${f === filtro.formato}" data-formato="${f}">${f === 'todos' ? 'Todos' : FORMATOS[f].nombre}</button>`).join('');
-}
-function pintarCartelera() {
-  const lista = PELICULAS.filter((p) => filtro.formato === 'todos' || p.formatos.includes(filtro.formato));
-  $('#lista-peliculas').innerHTML = lista.length ? lista.map((p) => {
-    const formatos = filtro.formato === 'todos' ? p.formatos : [filtro.formato];
-    const horas = formatos.flatMap((f) => horasDe(p, f).map((h) => ({ h, f }))).sort((a, b) => minutos(a.h) - minutos(b.h));
-    return `<article class="peli">
-      <button class="afiche" data-abrir-taquilla="${p.id}" aria-label="Comprar entradas para ${esc(p.titulo)}">
-        ${p.estreno ? '<span class="sello">Estreno</span>' : ''}<span class="clasif">${p.clasif}</span>
-        ${afiche({ src: `img/cartelera/${p.id}.webp`, titulo: p.titulo, sub: p.genero, paleta: p.paleta, alt: `Afiche de ${p.titulo}` })}
-      </button>
-      <div>
-        <h3>${esc(p.titulo)}</h3>
-        <p class="datos">${esc(p.genero)} · ${Math.floor(p.duracion / 60)} h ${p.duracion % 60} min · ${esc(p.idioma)}</p>
-      </div>
-      <div class="chips">${p.formatos.map((f) => `<span class="chip-formato ${f === 'MAX' || f === '4D' ? 'max' : ''}">${FORMATOS[f].nombre}</span>`).join('')}</div>
-      <div class="horas">${horas.map(({ h, f }) => `<button class="hora ${pasada(filtro.dia, h) ? 'pasada' : ''}" data-funcion="${p.id}|${filtro.dia}|${h}|${f}">${h.replace(' p. m.', ' pm').replace(' a. m.', ' am')}<small>${FORMATOS[f].nombre}</small></button>`).join('')}</div>
-    </article>`;
-  }).join('') : '<p class="vacio">No hay funciones en ese formato este día.</p>';
-}
-$('#dias').addEventListener('click', (e) => { const b = e.target.closest('[data-dia]'); if (!b) return; filtro.dia = +b.dataset.dia; pintarFiltros(); pintarCartelera(); });
-$('#filtro-formatos').addEventListener('click', (e) => { const b = e.target.closest('[data-formato]'); if (!b) return; filtro.formato = b.dataset.formato; pintarFiltros(); pintarCartelera(); });
-
-// ---------- Otras secciones ----------
-$('#lista-proximas').innerHTML = PROXIMAMENTE.map((p) => `<article class="proxima">
-  ${afiche({ src: `img/cartelera/${p.id}.webp`, titulo: '', paleta: p.paleta, alt: `Imagen de ${p.titulo}` })}
-  <div class="info"><div><h3>${esc(p.titulo)}</h3><p>${esc(p.genero)} · Estreno ${esc(p.fecha)}</p></div>
-  ${p.preventa ? `<a class="boton boton-luz" href="https://wa.me/${SALA.whatsapp}?text=${encodeURIComponent(`Hola, quiero la preventa de ${p.titulo} en Cine Faro.`)}" target="_blank" rel="noopener">Preventa</a>` : '<span class="chip-formato">Pronto</span>'}</div>
-</article>`).join('');
-
-$('#lista-combos').innerHTML = COMBOS.map((c) => `<article class="combo ${c.destacado ? 'destacado' : ''}">
-  <div class="foto"><img src="img/confiteria/${c.img}.webp" alt="${esc(c.nombre)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${EMOJI[c.id] || '🍿'}'))"></div>
-  <h3>${esc(c.nombre)}</h3><p>${esc(c.detalle)}</p><span class="precio">${usd(c.precio)}</span>
-</article>`).join('');
-
-$('#lista-salas').innerHTML = SALAS.map((s) => `<article class="sala">
-  ${afiche({ src: `img/salas/${s.img}.webp`, titulo: '', paleta: ['#120a0e', '#5a1424', '#ffb547'], alt: `Sala ${s.nombre}` })}
-  <div class="info"><h3>${esc(s.nombre)}</h3><p>${esc(s.detalle)}</p></div>
-</article>`).join('');
-
-$('#lista-planes').innerHTML = MEMBRESIAS.map((m) => `<article class="plan ${m.destacado ? 'destacado' : ''}">
-  <h3>${esc(m.nombre)}</h3><p class="precio">${esc(m.precio)}</p>
-  <ul>${m.puntos.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
-  <a class="boton ${m.destacado ? 'boton-luz' : 'boton-hueco'}" href="https://wa.me/${SALA.whatsapp}?text=${encodeURIComponent(`Hola, quiero afiliarme a ${m.nombre} de Cine Faro.`)}" target="_blank" rel="noopener">Afiliarme</a>
-</article>`).join('');
-
-$('#direccion').textContent = SALA.direccion + ' · ' + SALA.ciudad;
-$('#horario').textContent = SALA.horario;
-$('#whatsapp-general').href = `https://wa.me/${SALA.whatsapp}?text=${encodeURIComponent('Hola, tengo una pregunta sobre Cine Faro.')}`;
-
-$('#form-evento').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const texto = `Hola, quiero cotizar un evento privado en Cine Faro.\nNombre: ${f.get('nombre')}\nTipo: ${f.get('tipo')}\nFecha: ${f.get('fecha')}\nPersonas: ${f.get('personas')}`;
-  open(`https://wa.me/${SALA.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-});
-
-// Barra superior sólida al salir del recorrido
-const barraSup = $('#barra');
-const revisarBarra = () => barraSup.classList.toggle('solida', scrollY > innerHeight * .5);
-addEventListener('scroll', revisarBarra, { passive: true }); revisarBarra();
+export const horasDe = (peli, formato) => peli.horas.filter((_, i) => peli.formatos[i % peli.formatos.length] === formato);
 
 // ---------- Taquilla ----------
 const dlg = $('#taquilla');
 const NOMBRES_PASO = ['Elige tu función', 'Entradas y butacas', 'Agrega tu combo', 'Datos y pago', '¡Listo, nos vemos en la sala!'];
 let T;
-const nuevo = () => ({ paso: 0, peli: null, dia: filtro.dia, hora: null, formato: null, entradas: Object.fromEntries(ENTRADAS.map((e) => [e.id, 0])), butacas: new Set(), combos: {}, datos: {}, metodo: 'pagomovil', codigo: null });
+const nuevo = () => ({ paso: 0, peli: null, dia: 0, hora: null, formato: null, entradas: Object.fromEntries(ENTRADAS.map((e) => [e.id, 0])), butacas: new Set(), combos: {}, datos: {}, metodo: 'pagomovil', codigo: null });
 
-function abrir(funcion) {
+export function abrir(funcion) {
   T = nuevo();
   if (funcion) {
     const [peli, dia, hora, formato] = funcion.split('|');
@@ -169,7 +71,7 @@ function pintarResumen() {
   const { lineas, total } = cuentas();
   const p = T.peli;
   $('#resumen').innerHTML = p ? `
-    <div class="mini"><div class="afiche">${afiche({ src: `img/cartelera/${p.id}.webp`, titulo: p.titulo, paleta: p.paleta, perezosa: false })}</div>
+    <div class="mini"><div class="afiche">${foto({ archivo: p.foto, ancho: 360, titulo: p.titulo, paleta: p.paleta, perezosa: false })}</div>
     <div><h3>${esc(p.titulo)}</h3><p style="margin:0;color:var(--tenue)">${p.clasif} · ${p.duracion} min</p></div></div>
     ${T.hora ? `<div class="linea"><span>${DIAS[T.dia].corto}, ${DIAS[T.dia].num}</span><b>${T.hora}</b></div><div class="linea"><span>${FORMATOS[T.formato].sala}</span><b>${FORMATOS[T.formato].nombre}</b></div>` : ''}
     ${T.butacas.size ? `<div class="linea"><span>Butacas</span><b>${ordenar(T.butacas)}</b></div>` : ''}
@@ -212,7 +114,7 @@ function pasoFuncion(c) {
   c.innerHTML = `
     <p class="subtitulo">Película</p>
     <div class="elige-peli">${PELICULAS.map((p) => `<button data-peli="${p.id}" aria-pressed="${T.peli?.id === p.id}">
-      <div class="afiche">${afiche({ src: `img/cartelera/${p.id}.webp`, titulo: p.titulo, paleta: p.paleta })}</div><b>${esc(p.titulo)}</b></button>`).join('')}</div>
+      <div class="afiche">${foto({ archivo: p.foto, ancho: 360, titulo: p.titulo, paleta: p.paleta })}</div><b>${esc(p.titulo)}</b></button>`).join('')}</div>
     ${T.peli ? `<p class="subtitulo">Día</p>
     <div class="dias" style="justify-content:flex-start">${DIAS.map((d) => `<button class="ficha" aria-selected="${d.i === T.dia}" data-tdia="${d.i}">${d.corto}<small>${d.num}</small></button>`).join('')}</div>
     <p class="subtitulo">Hora y formato</p>
@@ -283,7 +185,7 @@ function pasoButacas(c) {
 function pasoCombos(c) {
   c.innerHTML = `<p class="texto" style="margin-top:0">Lo retiras en la <b>barra exprés</b> mostrando tu QR, sin hacer la cola de la confitería.</p>
     <div class="combos-taquilla">${COMBOS.map((k) => `<div class="cantidad">
-      <div class="ico"><img src="img/confiteria/${k.img}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${EMOJI[k.id] || '🍿'}'))"></div>
+      <div class="ico">${EMOJI[k.cat] || '🍿'}</div>
       <div class="nombre"><b>${esc(k.nombre)} · ${usd(k.precio)}</b><small>${esc(k.detalle)}</small></div>
       <div class="paso-num"><button data-cmenos="${k.id}" aria-label="Quitar ${esc(k.nombre)}">−</button><output>${T.combos[k.id] || 0}</output><button data-cmas="${k.id}" aria-label="Agregar ${esc(k.nombre)}">+</button></div></div>`).join('')}</div>`;
   c.onclick = (e) => {
@@ -368,10 +270,3 @@ function pasoListo(c) {
   };
 }
 
-// ---------- Arranque ----------
-pintarFiltros();
-pintarCartelera();
-(document.fonts?.ready || Promise.resolve()).then(() => import('./escena.js')).then(({ iniciarRecorrido }) => {
-  const estreno = PELICULAS.find((p) => p.estreno);
-  iniciarRecorrido({ seccion: $('#recorrido'), lienzo: $('#escena'), imagenPantalla: 'img/pantalla.webp', tituloPantalla: estreno.titulo });
-}).catch((e) => { console.warn('Recorrido 3D no disponible', e); document.body.classList.add('sin-3d'); });
