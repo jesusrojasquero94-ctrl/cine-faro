@@ -1,6 +1,8 @@
 // Cine Faro · taquilla compartida por todas las páginas (función, butacas, combos, pago y entrada con QR)
 import { SALA, ENTRADAS, FORMATOS, PELICULAS, COMBOS, PLANO, EMOJI } from './datos.js';
 import { $, $$, esc, usd, foto } from './comun.js';
+import { img } from './datos.js';
+import * as vivo from './vivo.js';
 import qrcode from '../vendor/qrcode.mjs';
 
 // ---------- Fechas y horas ----------
@@ -43,7 +45,7 @@ export function abrir(funcion) {
   dlg.showModal();
   document.documentElement.style.overflow = 'hidden';
 }
-dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; vivo.pausar(); if (T?.sala && T.paso < 4) vivo.apartar(T.sala, []); clearInterval(T?.relojApartado); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 $('#taquilla-cerrar').addEventListener('click', () => dlg.close());
 document.addEventListener('click', (e) => {
@@ -105,10 +107,11 @@ function actualizar() {
   seguir.textContent = T.paso === 3 ? `Pagar ${usd(cuentas().total)}` : T.paso === 2 && !Object.values(T.combos).some(Boolean) ? 'Seguir sin combo' : 'Continuar';
 }
 $('#taquilla-seguir').addEventListener('click', () => {
-  if (T.paso === 3) { T.datos = Object.fromEntries(new FormData($('#form-pago'))); T.codigo = codigo(); }
+  if (T.paso === 3) { T.datos = Object.fromEntries(new FormData($('#form-pago'))); T.codigo = codigo(); if (T.sala) vivo.confirmar(T.sala); clearInterval(T.relojApartado); }
+  if (T.paso === 1) vivo.pausar();
   T.paso = Math.min(4, T.paso + 1); pintarPaso();
 });
-$('#taquilla-atras').addEventListener('click', () => { T.paso = Math.max(0, T.paso - 1); pintarPaso(); });
+$('#taquilla-atras').addEventListener('click', () => { if (T.paso === 1) vivo.pausar(); T.paso = Math.max(0, T.paso - 1); pintarPaso(); });
 
 // Paso 1
 function pasoFuncion(c) {
@@ -128,43 +131,92 @@ function pasoFuncion(c) {
   };
 }
 
-// Paso 2
-function ocupadas() {
-  // Ocupación de muestra, siempre igual para la misma función
-  let s = [...`${T.peli.id}${T.dia}${T.hora}${T.formato}`].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  const azar = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-  const set = new Set();
-  for (const f of PLANO.filas) for (let n = 1; n <= PLANO.porFila; n++) {
-    const centro = Math.abs(n - PLANO.porFila / 2) < 4 && 'DEFGH'.includes(f);
-    if (azar() < (centro ? .5 : .22)) set.add(f + n);
-  }
-  return set;
+// Paso 2 · butacas en vivo
+const claveFuncion = () => `${T.peli.id}|${T.dia}|${T.hora}|${T.formato}`;
+const N_FILAS = () => PLANO.filas.length;
+function vistaDesde(id) {
+  const f = PLANO.filas.indexOf(id[0]), c = +id.slice(1), n = PLANO.porFila;
+  const d = (f + 1) / N_FILAS();                       // 0 = pegado a la pantalla, 1 = última fila
+  const off = (c - (n + 1) / 2) / (n / 2);             // -1 izquierda, 1 derecha
+  const escala = (1.32 - d * 0.62).toFixed(3);
+  const tx = (-off * 16).toFixed(1), ry = (off * 15).toFixed(1), ty = (-(1 - d) * 14 + 4).toFixed(1);
+  const delante = Math.min(4, f);
+  const filas = Array.from({ length: delante }, (_, k) => `<i style="--k:${delante - k}"></i>`).join('');
+  const vip = PLANO.vip.includes(id[0]);
+  const nota = f <= 1 ? 'Muy cerca: tendrás que mirar hacia arriba.' : d > 0.75 ? 'Ves toda la pantalla sin mover la cabeza.' : Math.abs(off) > 0.6 ? 'De lado: la pantalla se ve en ángulo.' : 'La mejor zona: centrada y a la altura de los ojos.';
+  return `<div class="vista" aria-hidden="true"><div class="vista-escena">
+      <div class="vista-pantalla" style="--s:${escala};--tx:${tx}%;--ty:${ty}%;--ry:${ry}deg;background-image:url('${img(T.peli.foto, 900)}')"></div>
+      <div class="vista-filas">${filas}</div></div></div>
+    <p class="vista-pie"><b>Vista desde ${id}${vip ? ' · VIP' : ''}</b> · fila ${f + 1} de ${N_FILAS()}. ${nota}</p>`;
 }
 function pasoButacas(c) {
   const rec = FORMATOS[T.formato].recargo;
-  const ocup = ocupadas();
-  for (const b of T.butacas) if (ocup.has(b)) T.butacas.delete(b);
+  const s = vivo.sala(claveFuncion(), PLANO);
+  T.sala = s;
+  for (const b of T.butacas) if (s.ocupadas.has(b) || s.ajenas.has(b)) T.butacas.delete(b);
+  const estado = (id) => s.ocupadas.has(id) ? 'ocupada' : (s.ajenas.has(id) || s.eligiendo.has(id)) ? 'apartada' : '';
+  const enfoque = [...T.butacas].pop() || 'F7';
   c.innerHTML = `
     <p class="subtitulo">¿Cuántos van?</p>
     ${ENTRADAS.map((e) => `<div class="cantidad"><div><b>${e.nombre}</b><small>${usd(e.precio + rec)}</small></div>
       <div class="paso-num"><button data-menos="${e.id}" aria-label="Quitar ${e.nombre}">−</button><output>${T.entradas[e.id]}</output><button data-mas="${e.id}" aria-label="Agregar ${e.nombre}">+</button></div></div>`).join('')}
-    <p class="subtitulo">Elige tus butacas</p>
-    <div class="plano"><div class="pantalla">PANTALLA</div><div class="filas">
-      ${PLANO.filas.map((f) => `<div class="fila"><b>${f}</b>${Array.from({ length: PLANO.porFila }, (_, i) => {
-        const id = f + (i + 1);
-        const vip = PLANO.vip.includes(f);
-        const hueco = PLANO.pasillos.includes(i) ? '<span class="hueco"></span>' : '';
-        return `${hueco}<button class="butaca ${vip ? 'vip' : ''} ${ocup.has(id) ? 'ocupada' : ''}" data-butaca="${id}" aria-label="Butaca ${id}${vip ? ' VIP' : ''}${ocup.has(id) ? ', ocupada' : ''}" aria-pressed="${T.butacas.has(id)}" ${ocup.has(id) ? 'disabled' : ''}>${i + 1}</button>`;
-      }).join('')}<b>${f}</b></div>`).join('')}
+    <div class="vivo-barra" aria-live="polite"><span class="vivo-punto"></span><b>En vivo</b><span id="vivo-libres"></span><span id="vivo-evento" class="vivo-evento"></span></div>
+    <div class="butacas-dos">
+      <div><p class="subtitulo">Elige tus butacas</p>
+      <div class="plano"><div class="pantalla">PANTALLA</div><div class="filas">
+        ${PLANO.filas.map((f) => `<div class="fila"><b>${f}</b>${Array.from({ length: PLANO.porFila }, (_, i) => {
+          const id = f + (i + 1);
+          const vip = PLANO.vip.includes(f);
+          const hueco = PLANO.pasillos.includes(i) ? '<span class="hueco"></span>' : '';
+          const e = estado(id);
+          return `${hueco}<button class="butaca ${vip ? 'vip' : ''} ${e}" data-butaca="${id}" aria-label="Butaca ${id}${vip ? ' VIP' : ''}${e ? ', no disponible' : ''}" aria-pressed="${T.butacas.has(id)}" ${e ? 'disabled' : ''}>${id}</button>`;
+        }).join('')}<b>${f}</b></div>`).join('')}
+      </div></div>
+      <div class="leyenda"><span><i style="background:#2b3042"></i>Libre</span><span><i style="background:var(--luz)"></i>Tuya</span><span><i class="i-apartada"></i>Alguien la está eligiendo</span><span><i style="background:#191b24;outline:1px solid #333"></i>Vendida</span><span><i style="background:#4a1d27"></i>VIP +${usd(PLANO.recargoVip)}</span></div>
+      </div>
+      <div class="vista-caja" id="vista-caja">${vistaDesde(enfoque)}</div>
     </div>
-    <div class="leyenda"><span><i style="background:#2b3042"></i>Libre</span><span><i style="background:var(--luz)"></i>Tuya</span><span><i style="background:#191b24;outline:1px solid #333"></i>Ocupada</span><span><i style="background:#4a1d27"></i>VIP reclinable (+${usd(PLANO.recargoVip)})</span></div></div>
-    <p class="aviso" id="aviso-butacas"></p>`;
+    <p class="aviso" id="aviso-butacas"></p>
+    <p class="apartado" id="apartado" hidden></p>`;
   const plano = $('.plano', c); plano.scrollLeft = (plano.scrollWidth - plano.clientWidth) / 2;
   const aviso = () => {
     const falta = cantEntradas() - T.butacas.size;
-    $('#aviso-butacas').textContent = !cantEntradas() ? 'Agrega al menos una entrada.' : falta > 0 ? `Te falta${falta > 1 ? 'n' : ''} ${falta} butaca${falta > 1 ? 's' : ''} por elegir.` : falta < 0 ? 'Tienes más butacas que entradas: quita alguna.' : '¡Perfecto! Puedes continuar.';
+    $('#aviso-butacas').textContent = !cantEntradas() ? 'Agrega al menos una entrada.' : falta > 0 ? `Te falta${falta > 1 ? 'n' : ''} ${falta} butaca${falta > 1 ? 's' : ''} por elegir.` : falta < 0 ? 'Tienes más butacas que entradas.' : '¡Listo! Tus butacas quedan apartadas mientras pagas.';
   };
-  aviso();
+  const libresTxt = () => { $('#vivo-libres').textContent = `${vivo.libres(s)} de ${s.total} libres · ${s.eligiendo.size + s.ajenas.size ? `${s.eligiendo.size + s.ajenas.size} butaca${s.eligiendo.size + s.ajenas.size > 1 ? 's' : ''} en proceso de compra` : 'nadie más eligiendo ahora'}`; };
+  const repintar = () => {
+    $$('[data-butaca]', c).forEach((b) => {
+      const id = b.dataset.butaca, e = estado(id);
+      b.classList.toggle('ocupada', e === 'ocupada'); b.classList.toggle('apartada', e === 'apartada');
+      b.disabled = !!e && !T.butacas.has(id);
+      b.setAttribute('aria-pressed', T.butacas.has(id));
+    });
+    libresTxt();
+  };
+  // apartado de 10 minutos
+  const reloj = () => {
+    const p = $('#apartado'); if (!p) return;
+    if (!T.butacas.size) { p.hidden = true; return; }
+    T.apartadoHasta ||= Date.now() + 10 * 60000;
+    const r = Math.max(0, T.apartadoHasta - Date.now());
+    p.hidden = false;
+    p.innerHTML = `Tus butacas <b>${ordenar(T.butacas)}</b> están apartadas para ti por <b>${Math.floor(r / 60000)}:${String(Math.floor(r / 1000) % 60).padStart(2, '0')}</b>. Nadie más las puede tomar.`;
+  };
+  clearInterval(T.relojApartado); T.relojApartado = setInterval(reloj, 1000);
+  vivo.apartar(s, T.butacas);
+  T.quitarOyente?.();
+  T.quitarOyente = vivo.escuchar(s, (ev) => {
+    if (!c.isConnected || T.paso !== 1) return;
+    repintar();
+    ev.ids.forEach((id) => { const b = c.querySelector(`[data-butaca="${id}"]`); if (b) { b.classList.remove('destello'); void b.offsetWidth; b.classList.add('destello'); } });
+    const txt = ev.tipo === 'compra' ? `${ev.quien === 'Otra pestaña' ? 'Otra pestaña' : `Alguien en ${ev.quien}`} compró ${vivo.rango(ev.ids)}`
+      : ev.tipo === 'mira' ? `Alguien está eligiendo ${vivo.rango(ev.ids)}`
+      : ev.tipo === 'suelta' ? `Se liberó ${vivo.rango(ev.ids)}` : `Otra pestaña apartó ${vivo.rango(ev.ids)}`;
+    const el = $('#vivo-evento'); el.textContent = txt; el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
+  });
+  vivo.animar(s);
+  aviso(); libresTxt(); reloj();
+  c.onmouseover = (e) => { const b = e.target.closest('[data-butaca]:not(:disabled)'); if (b) $('#vista-caja').innerHTML = vistaDesde(b.dataset.butaca); };
   c.onclick = (e) => {
     const mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]'), but = e.target.closest('[data-butaca]');
     if (mas && cantEntradas() < 10) { T.entradas[mas.dataset.mas]++; }
@@ -174,11 +226,13 @@ function pasoButacas(c) {
     } else if (but) {
       const id = but.dataset.butaca;
       if (T.butacas.has(id)) T.butacas.delete(id);
-      else { if (T.butacas.size >= cantEntradas()) T.entradas.general++; T.butacas.add(id); }
+      else { if (estado(id)) return; if (T.butacas.size >= cantEntradas()) T.entradas.general++; T.butacas.add(id); }
+      $('#vista-caja').innerHTML = vistaDesde(id);
     } else return;
+    if (!T.butacas.size) T.apartadoHasta = 0;
+    vivo.apartar(s, T.butacas);
     $$('.paso-num output', c).forEach((o, i) => { o.textContent = T.entradas[ENTRADAS[i].id]; });
-    $$('[data-butaca]', c).forEach((b) => b.setAttribute('aria-pressed', T.butacas.has(b.dataset.butaca)));
-    aviso(); actualizar();
+    repintar(); aviso(); reloj(); actualizar();
   };
 }
 
