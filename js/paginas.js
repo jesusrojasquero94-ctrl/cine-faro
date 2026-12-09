@@ -35,10 +35,7 @@ const PAGINAS = {
     $('#foto-promo').innerHTML = foto({ archivo: FOTOS.fachada, ancho: 1200, alt: 'Fachada iluminada de Cine Faro al anochecer' });
     $('#foto-confi').innerHTML = foto({ archivo: FOTOS.cotufas, ancho: 1000, alt: 'Cotufas recién hechas en la barra' });
     $('#foto-club').innerHTML = foto({ archivo: FOTOS.pareja, ancho: 1000, alt: 'Pareja compartiendo cotufas en la sala' });
-    import('./escena.js').then(({ iniciarRecorrido }) => {
-      const estreno = PELICULAS.find((p) => p.estreno);
-      return (document.fonts?.ready || Promise.resolve()).then(() => iniciarRecorrido({ seccion: $('#recorrido'), lienzo: $('#escena'), imagenPantalla: estreno && FOTOS.pantalla ? `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_3KKbbKCHoIoKVE878Rigng0b1Wf/' + FOTOS.pantalla + '.png')}&w=1600&q=80` : null, tituloPantalla: estreno.titulo }));
-    }).catch((e) => { console.warn('Recorrido 3D no disponible', e); document.body.classList.add('sin-3d'); });
+    import('./recorrido.js').then(({ iniciarRecorrido }) => iniciarRecorrido($('#recorrido')));
   },
 
   cartelera() {

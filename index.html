@@ -37,8 +37,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://images.higgs.ai">
+<link rel="preload" as="image" href="img/fotos/entrada.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/estilo.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -63,16 +63,22 @@
 </head>
 <body data-pagina="inicio">
 <main id="contenido">
-<section class="recorrido" id="recorrido" aria-label="Recorrido por la sala">
+<section class="recorrido" id="recorrido" aria-label="Recorrido por Cine Faro">
   <div class="recorrido-fijo">
-    <canvas id="escena" aria-hidden="true"></canvas>
+    <div class="tomas" aria-hidden="true">
+      <figure class="toma" data-desde="0" data-hasta=".24"><img src="img/fotos/entrada.webp" alt="" fetchpriority="high" decoding="async"></figure>
+      <figure class="toma" data-desde=".2" data-hasta=".46"><img src="img/fotos/lobby.webp" alt="" decoding="async"></figure>
+      <figure class="toma" data-desde=".42" data-hasta=".68"><img src="img/fotos/combo.webp" alt="" decoding="async"></figure>
+      <figure class="toma toma-final" data-desde=".64" data-hasta="1.01"><img src="img/fotos/sala-max.webp" alt="" decoding="async"></figure>
+    </div>
     <div class="velo"></div>
+    <div class="franja franja-arriba" aria-hidden="true"></div><div class="franja franja-abajo" aria-hidden="true"></div>
     <div class="capitulos">
       <div class="capitulo activo" data-desde="0" data-hasta=".2"><p class="antetitulo">Cine Faro · Lechería</p><h1>Tu función<br>empieza aquí</h1><p class="bajada">Desliza y entra a la sala.</p></div>
-      <div class="capitulo" data-desde=".22" data-hasta=".42"><h2>Las puertas<br>se abren</h2><p class="bajada">Entradas en el teléfono. Sin colas en taquilla.</p></div>
-      <div class="capitulo" data-desde=".45" data-hasta=".66"><h2>Tu butaca<br>te espera</h2><p class="bajada">La eliges antes de salir de casa. Fila, número y vista a la pantalla.</p></div>
-      <div class="capitulo" data-desde=".69" data-hasta=".86"><h2>Se apagan<br>las luces</h2><p class="bajada">Tu combo te espera en la barra exprés con tu código QR.</p></div>
-      <div class="capitulo final" data-desde=".88" data-hasta="1.01"><h2>Marea Alta</h2><p class="bajada">Estreno en FARO MAX · hoy desde las 2:10 p. m.</p>
+      <div class="capitulo" data-desde=".22" data-hasta=".42"><p class="antetitulo">Viernes de estreno</p><h2>Entra<br>sin colas</h2><p class="bajada">Compras en el teléfono, eliges tu butaca y pasas directo con tu QR.</p></div>
+      <div class="capitulo" data-desde=".45" data-hasta=".64"><p class="antetitulo">Confitería</p><h2>Cotufas<br>recién hechas</h2><p class="bajada">Agrega tu combo con tequeños y lo retiras en la barra exprés.</p></div>
+      <div class="capitulo" data-desde=".67" data-hasta=".86"><p class="antetitulo">FARO MAX</p><h2>Se apagan<br>las luces</h2><p class="bajada">Pantalla de pared a pared y sonido envolvente de 64 canales.</p></div>
+      <div class="capitulo final" data-desde=".88" data-hasta="1.01"><p class="antetitulo">Estreno de la semana</p><h2>Marea Alta</h2><p class="bajada">En FARO MAX · hoy desde las 2:10 p. m.</p>
         <div class="acciones"><button class="boton boton-luz" data-abrir-taquilla="marea-alta">Comprar entradas</button><a class="boton boton-hueco" href="cartelera.html">Ver toda la cartelera</a></div></div>
     </div>
     <div class="progreso" aria-hidden="true"><span id="progreso-barra"></span></div>

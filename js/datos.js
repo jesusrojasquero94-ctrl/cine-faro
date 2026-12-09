@@ -3,19 +3,25 @@
 
 // Imágenes generadas con Higgsfield (Nano Banana Pro). Se sirven redimensionadas en WebP.
 const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3KKbbKCHoIoKVE878Rigng0b1Wf/';
-export const img = (archivo, ancho = 900) => archivo
-  ? `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(HF + archivo + '.png')}&w=${ancho}&q=80`
-  : '';
+// Las fotos propias (prefijo «f:») viven en img/fotos/ dentro del sitio, en dos tamaños.
+export const img = (archivo, ancho = 900) => {
+  if (!archivo) return '';
+  if (archivo.startsWith('f:')) return `img/fotos/${archivo.slice(2)}${ancho <= 800 ? '-800' : ''}.webp`;
+  return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(HF + archivo + '.png')}&w=${ancho}&q=80`;
+};
 
 export const FOTOS = {
   pantalla: 'hf_20261207_214035_83960d45-1ed9-4ce2-b64d-9006674c3bf6',
   sala: 'hf_20261207_213937_52091dd4-c49e-4ac7-87bd-e28131171842',
-  fachada: 'hf_20261207_214101_71f295fd-6d36-46b5-a3ee-12ce1c4fa0e1',
+  fachada: 'f:entrada',
+  lobby: 'f:lobby',
+  salaMax: 'f:sala-max',
+  vip: 'f:vip',
   exterior: 'hf_20261207_213337_176ae6b3-5f02-4434-a090-180ae6cfd4d1',
   pareja: 'hf_20261207_213941_40f5e6a0-9cb7-4403-a857-aeedbc8e886c',
   terraza: 'hf_20261207_213946_1b8843cd-9138-4d79-9ff3-a2c1d5b9c067',
-  cotufas: 'hf_20261207_213923_2bf2fe81-5108-4b3a-a4a5-583325da8bd0',
-  confiteria: 'hf_20261208_142554_069674e4-516c-46df-ac23-4d654fdadcae',
+  cotufas: 'f:combo',
+  confiteria: 'f:combo',
   tequenos: 'hf_20261208_142554_069674e4-516c-46df-ac23-4d654fdadcae',
 };
 
@@ -126,9 +132,9 @@ export const COMBOS = [
 export const EMOJI = { Combos: '🍿', Cotufas: '🍿', Antojos: '🧀', Bebidas: '🥤', Dulces: '🍫' };
 
 export const SALAS = [
-  { id: 'max', nombre: 'FARO MAX', detalle: 'Pantalla de pared a pared, sonido envolvente de 64 canales y butacas en estadio.', datos: ['Pantalla de 18 m', '220 butacas', '+$3 por entrada'], foto: 'hf_20261207_214123_064f7eed-47a4-48fc-9993-7e57123914ff' },
+  { id: 'max', nombre: 'FARO MAX', detalle: 'Pantalla de pared a pared, sonido envolvente de 64 canales y butacas en estadio.', datos: ['Pantalla de 18 m', '220 butacas', '+$3 por entrada'], foto: 'f:sala-max' },
   { id: '4d', nombre: 'FARO 4D', detalle: 'Butacas con movimiento, viento, agua y aromas sincronizados con la película.', datos: ['12 efectos', '96 butacas', '+$4 por entrada'], foto: 'hf_20261208_141255_d4c6c37d-da99-4835-b3fe-10c0507ba2fb' },
-  { id: 'vip', nombre: 'Sala VIP', detalle: 'Butacas reclinables de cuero, mantas y servicio de confitería en tu asiento.', datos: ['24 butacas', 'Mesero en sala', '+$5 por entrada'], foto: 'hf_20261207_214128_bce5a292-2e38-424f-af45-e977fee836b2' },
+  { id: 'vip', nombre: 'Sala VIP', detalle: 'Butacas reclinables de cuero, mantas y servicio de confitería en tu asiento.', datos: ['24 butacas', 'Mesero en sala', '+$5 por entrada'], foto: 'f:vip' },
   { id: 'peques', nombre: 'Sala Peques', detalle: 'Luz tenue, volumen moderado y puffs de colores para los más pequeños.', datos: ['Funciones de 12 a 6 p. m.', 'Área de juego', 'Sin recargo'], foto: 'hf_20261208_141438_a02c7723-9da5-4e01-a25a-0cf3142a0d6b' },
 ];
 
