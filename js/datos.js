@@ -6,6 +6,7 @@ const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3KKbbKCHoIoKVE878Rigng0b1W
 // Las fotos propias (prefijo «f:») viven en img/fotos/ dentro del sitio, en dos tamaños.
 export const img = (archivo, ancho = 900) => {
   if (!archivo) return '';
+  if (archivo.startsWith('a:')) return `img/afiches/${archivo.slice(2)}${ancho <= 400 ? '-400' : ''}.webp`;
   if (archivo.startsWith('f:')) return `img/fotos/${archivo.slice(2)}${ancho <= 800 ? '-800' : ''}.webp`;
   return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(HF + archivo + '.png')}&w=${ancho}&q=80`;
 };
@@ -57,7 +58,7 @@ export const PELICULAS = [
     detalle: 'Rodada entre Lechería y el Parque Nacional Mochima, Marea Alta mezcla el suspenso psicológico con la leyenda del farero que nunca dejó la isla. Cada noche la marea sube un poco más, y con ella, los secretos del pueblo.',
     formatos: ['2D', 'MAX'], horas: ['2:10 p. m.', '4:50 p. m.', '7:30 p. m.', '10:05 p. m.'],
     paleta: ['#0d2b45', '#2e6f8e', '#e6c88a'], estreno: true,
-    foto: 'hf_20261207_214048_1013f940-5197-4c8b-b04b-281384c633d0',
+    foto: 'a:marea-alta',
   },
   {
     id: 'orbita-cero', titulo: 'Órbita Cero', genero: 'Ciencia ficción', duracion: 138, clasif: '+12', idioma: 'Subtitulada',
@@ -66,7 +67,7 @@ export const PELICULAS = [
     detalle: 'Un thriller en tiempo casi real, pensado para verse en pantalla gigante. En FARO MAX y FARO 4D la butaca se mueve con cada maniobra de la estación.',
     formatos: ['MAX', '4D', '2D'], horas: ['1:30 p. m.', '4:20 p. m.', '7:10 p. m.', '9:55 p. m.'],
     paleta: ['#0a0a1f', '#3b2a8c', '#ff7a3d'], estreno: true,
-    foto: 'hf_20261208_141033_ea34ce47-9139-4790-8b5a-cc64ae9dbc1c',
+    foto: 'a:orbita-cero',
   },
   {
     id: 'guardianes-del-morro', titulo: 'Los Guardianes del Morro', genero: 'Animación · Familiar', duracion: 98, clasif: 'TP', idioma: 'Doblada',
@@ -75,7 +76,7 @@ export const PELICULAS = [
     detalle: 'Una aventura animada inspirada en la bahía de Pozuelos y el Cerro El Morro, con canciones originales y un mensaje sobre cuidar el mar.',
     formatos: ['3D', '2D'], horas: ['12:20 p. m.', '2:30 p. m.', '4:40 p. m.', '6:50 p. m.'],
     paleta: ['#0f6e7a', '#f2b84b', '#f26b5b'],
-    foto: 'hf_20261207_215106_c2b224ef-6b16-4b0c-8904-88ce0d033b4a',
+    foto: 'a:guardianes-del-morro',
   },
   {
     id: 'ruta-9', titulo: 'Ruta 9', genero: 'Acción', duracion: 116, clasif: '+16', idioma: 'Subtitulada',
@@ -84,7 +85,7 @@ export const PELICULAS = [
     detalle: 'Persecuciones nocturnas, lluvia y neón en una carretera costera. En FARO 4D sentirás cada curva.',
     formatos: ['2D', '4D'], horas: ['3:00 p. m.', '5:40 p. m.', '8:20 p. m.', '10:45 p. m.'],
     paleta: ['#1a1a1a', '#b3261e', '#f5d76e'],
-    foto: 'hf_20261207_214052_b8ef9727-a940-4fd8-bf40-c0fd97b7eebf',
+    foto: 'a:ruta-9',
   },
   {
     id: 'noches-de-bolero', titulo: 'Noches de Bolero', genero: 'Romance · Música', duracion: 109, clasif: '+12', idioma: 'Español',
@@ -93,7 +94,7 @@ export const PELICULAS = [
     detalle: 'Big band, pistas de baile y boleros clásicos reinterpretados. Ideal para la Sala VIP, con servicio en la butaca.',
     formatos: ['2D', 'VIP'], horas: ['3:30 p. m.', '6:15 p. m.', '9:00 p. m.'],
     paleta: ['#3a0d1f', '#a8324a', '#f0c987'],
-    foto: 'hf_20261207_214137_f0427ba2-33de-4c70-bf90-17b02b833d64',
+    foto: 'a:noches-de-bolero',
   },
   {
     id: 'el-ultimo-verano', titulo: 'El Último Verano', genero: 'Comedia', duracion: 102, clasif: '+12', idioma: 'Español',
@@ -102,7 +103,7 @@ export const PELICULAS = [
     detalle: 'Una comedia de enredos con el atardecer de la bahía como cuarto protagonista.',
     formatos: ['2D', 'VIP'], horas: ['1:00 p. m.', '5:10 p. m.', '7:40 p. m.', '10:20 p. m.'],
     paleta: ['#0b5394', '#f6b26b', '#fff2cc'],
-    foto: 'hf_20261207_214035_83960d45-1ed9-4ce2-b64d-9006674c3bf6',
+    foto: 'a:el-ultimo-verano',
   },
 ];
 
