@@ -34,7 +34,7 @@ const PAGINAS = {
       <div class="info"><h3>${esc(s.nombre)}</h3><p>${esc(s.detalle)}</p></div></a>`).join('');
     $('#foto-promo').innerHTML = foto({ archivo: FOTOS.fachada, ancho: 1200, alt: 'Fachada iluminada de Cine Faro al anochecer' });
     $('#foto-confi').innerHTML = foto({ archivo: FOTOS.cotufas, ancho: 1000, alt: 'Cotufas recién hechas en la barra' });
-    $('#foto-club').innerHTML = foto({ archivo: FOTOS.pareja, ancho: 1000, alt: 'Pareja compartiendo cotufas en la sala' });
+    $('#foto-club').innerHTML = foto({ archivo: FOTOS.pareja, ancho: 1000, alt: 'Familia con lentes 3D compartiendo cotufas' });
     import('./recorrido.js').then(({ iniciarRecorrido }) => iniciarRecorrido($('#recorrido')));
   },
 
@@ -112,7 +112,7 @@ const PAGINAS = {
   },
 
   club() {
-    $('#club-foto').innerHTML = foto({ archivo: FOTOS.pareja, ancho: 1400, alt: 'Pareja en la sala con cotufas', perezosa: false });
+    $('#club-foto').innerHTML = foto({ archivo: FOTOS.pareja, ancho: 1400, alt: 'Familia con lentes 3D en la sala', perezosa: false });
     $('#lista-planes').innerHTML = MEMBRESIAS.map((m) => `<article class="plan ${m.destacado ? 'destacado' : ''}">
       <h3>${esc(m.nombre)}</h3><p class="precio">${esc(m.precio)}</p><ul>${m.puntos.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
       <a class="boton ${m.destacado ? 'boton-luz' : 'boton-hueco'}" href="${wa(`Hola, quiero afiliarme a ${m.nombre} de Cine Faro.`)}" target="_blank" rel="noopener">Afiliarme</a></article>`).join('');

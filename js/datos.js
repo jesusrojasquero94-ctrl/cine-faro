@@ -18,7 +18,7 @@ export const FOTOS = {
   salaMax: 'f:sala-max',
   vip: 'f:vip',
   exterior: 'hf_20261207_213337_176ae6b3-5f02-4434-a090-180ae6cfd4d1',
-  pareja: 'hf_20261207_213941_40f5e6a0-9cb7-4403-a857-aeedbc8e886c',
+  pareja: 'f:familia',
   terraza: 'hf_20261207_213946_1b8843cd-9138-4d79-9ff3-a2c1d5b9c067',
   cotufas: 'f:combo',
   confiteria: 'f:combo',
