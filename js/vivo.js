@@ -111,3 +111,20 @@ export const rango = (ids) => {
   const o = [...ids].sort((a, b) => a[0].localeCompare(b[0]) || a.slice(1) - b.slice(1));
   return o.length > 2 && o.every((id) => id[0] === o[0][0]) ? `${o[0]}–${o[o.length - 1].slice(1)}` : o.join(', ');
 };
+
+// Lo que se ve desde una butaca: la pantalla con la película, en el ángulo y tamaño de esa fila y columna
+export function vista(id, plano, imagen, etiqueta = 'butaca') {
+  const nf = plano.filas.length, f = plano.filas.indexOf(id[0]), c = +id.slice(1), n = plano.porFila;
+  const d = (f + 1) / nf;
+  const off = (c - (n + 1) / 2) / (n / 2);
+  const escala = (1.32 - d * 0.62).toFixed(3);
+  const tx = (-off * 16).toFixed(1), ry = (off * 15).toFixed(1), ty = (-(1 - d) * 14 + 4).toFixed(1);
+  const delante = Math.min(4, f);
+  const filas = Array.from({ length: delante }, (_, k) => `<i style="--k:${delante - k}"></i>`).join('');
+  const vip = plano.vip.includes(id[0]);
+  const nota = f <= 1 ? 'Muy cerca: tendrás que mirar hacia arriba.' : d > 0.75 ? 'Ves toda la pantalla sin mover la cabeza.' : Math.abs(off) > 0.6 ? 'De lado: la pantalla se ve en ángulo.' : 'La mejor zona: centrada y a la altura de los ojos.';
+  return `<div class="vista" aria-hidden="true"><div class="vista-escena">
+      <div class="vista-pantalla" style="--s:${escala};--tx:${tx}%;--ty:${ty}%;--ry:${ry}deg;background-image:url('${imagen}')"></div>
+      <div class="vista-filas">${filas}</div></div></div>
+    <p class="vista-pie"><b>Vista desde ${etiqueta === 'butaca' ? id : etiqueta}${vip ? ' · VIP' : ''}</b> · fila ${f + 1} de ${nf}. ${nota}</p>`;
+}

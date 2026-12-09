@@ -134,21 +134,7 @@ function pasoFuncion(c) {
 // Paso 2 · butacas en vivo
 const claveFuncion = () => `${T.peli.id}|${T.dia}|${T.hora}|${T.formato}`;
 const N_FILAS = () => PLANO.filas.length;
-function vistaDesde(id) {
-  const f = PLANO.filas.indexOf(id[0]), c = +id.slice(1), n = PLANO.porFila;
-  const d = (f + 1) / N_FILAS();                       // 0 = pegado a la pantalla, 1 = última fila
-  const off = (c - (n + 1) / 2) / (n / 2);             // -1 izquierda, 1 derecha
-  const escala = (1.32 - d * 0.62).toFixed(3);
-  const tx = (-off * 16).toFixed(1), ry = (off * 15).toFixed(1), ty = (-(1 - d) * 14 + 4).toFixed(1);
-  const delante = Math.min(4, f);
-  const filas = Array.from({ length: delante }, (_, k) => `<i style="--k:${delante - k}"></i>`).join('');
-  const vip = PLANO.vip.includes(id[0]);
-  const nota = f <= 1 ? 'Muy cerca: tendrás que mirar hacia arriba.' : d > 0.75 ? 'Ves toda la pantalla sin mover la cabeza.' : Math.abs(off) > 0.6 ? 'De lado: la pantalla se ve en ángulo.' : 'La mejor zona: centrada y a la altura de los ojos.';
-  return `<div class="vista" aria-hidden="true"><div class="vista-escena">
-      <div class="vista-pantalla" style="--s:${escala};--tx:${tx}%;--ty:${ty}%;--ry:${ry}deg;background-image:url('${img(T.peli.foto, 900)}')"></div>
-      <div class="vista-filas">${filas}</div></div></div>
-    <p class="vista-pie"><b>Vista desde ${id}${vip ? ' · VIP' : ''}</b> · fila ${f + 1} de ${N_FILAS()}. ${nota}</p>`;
-}
+const vistaDesde = (id) => vivo.vista(id, PLANO, img(T.peli.foto, 900));
 function pasoButacas(c) {
   const rec = FORMATOS[T.formato].recargo;
   const s = vivo.sala(claveFuncion(), PLANO);

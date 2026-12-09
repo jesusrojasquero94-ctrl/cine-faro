@@ -36,6 +36,7 @@ const PAGINAS = {
     $('#foto-confi').innerHTML = foto({ archivo: FOTOS.cotufas, ancho: 1000, alt: 'Cotufas recién hechas en la barra' });
     $('#foto-club').innerHTML = foto({ archivo: FOTOS.pareja, ancho: 1000, alt: 'Familia con lentes 3D compartiendo cotufas' });
     import('./recorrido.js').then(({ iniciarRecorrido }) => iniciarRecorrido($('#recorrido')));
+    import('./salavivo.js').then(({ iniciarSalaVivo }) => iniciarSalaVivo($('#sala-vivo')));
   },
 
   cartelera() {

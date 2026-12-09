@@ -575,3 +575,36 @@ html.lenis, html.lenis body { height: auto; }
 .vista-pie b { color: var(--texto); }
 .apartado { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(255, 181, 71, .08); border: 1px solid rgba(255, 181, 71, .25); font-size: 13.5px; color: var(--texto); }
 @media (prefers-reduced-motion: reduce) { .vivo-punto, .butaca.apartada, .butaca.destello, .vivo-evento.entra { animation: none; } }
+
+/* La sala, en vivo (inicio) */
+.sala-vivo .antetitulo { display: flex; align-items: center; gap: 8px; }
+.sv { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; margin-top: 10px; }
+@media (max-width: 900px) { .sv { grid-template-columns: 1fr; } }
+.sv-planta { background: radial-gradient(120% 90% at 50% 0%, #15131c, #08090d 70%); border: 1px solid var(--linea); border-radius: 20px; padding: clamp(10px, 2vw, 22px); }
+.sv-planta svg { width: 100%; height: auto; display: block; }
+.sv-pantalla { fill: none; stroke: var(--luz-2); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 10px rgba(255, 213, 138, .7)); }
+.sv-rot { fill: var(--tenue); font: 700 10px var(--cuerpo); letter-spacing: .32em; text-anchor: middle; }
+.pz rect { fill: transparent; stroke: transparent; stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+.pz text { fill: var(--tenue); font: 700 9px var(--cuerpo); letter-spacing: .12em; text-transform: uppercase; writing-mode: vertical-rl; text-anchor: middle; opacity: 0; }
+.pz { cursor: pointer; outline: none; }
+.pz:hover rect, .pz:focus-visible rect { fill: rgba(255, 181, 71, .05); stroke: rgba(255, 181, 71, .3); }
+.pz.activa rect { fill: rgba(255, 181, 71, .09); stroke: var(--luz); }
+.sv-butacas { pointer-events: none; }
+.pb { fill: #2b3042; transition: fill .4s; }
+.pb.z { fill: #47506e; }
+.pb.v { fill: #15171f; }
+.pb.e { fill: #b47a1f; animation: duda 1.2s ease-in-out infinite; }
+.sv-leyenda { display: flex; gap: 18px; justify-content: center; list-style: none; padding: 0; margin: 8px 0 0; font-size: 12.5px; color: var(--tenue); }
+.sv-leyenda i { display: inline-block; width: 12px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.l-libre { background: #47506e; } .l-elig { background: #b47a1f; } .l-vend { background: #15171f; outline: 1px solid #333; }
+.sv-zona h3 { font: clamp(30px, 3.2vw, 44px)/1 var(--display); text-transform: uppercase; margin: 22px 0 8px; }
+.sv-zona h3 small { font: 600 13px var(--cuerpo); color: var(--tenue); text-transform: none; margin-left: 8px; letter-spacing: 0; }
+.sv-zona .vista { aspect-ratio: 16 / 9; }
+.sv-medidor { height: 6px; border-radius: 6px; background: #2b3042; overflow: hidden; margin: 16px 0 8px; }
+.sv-medidor span { display: block; height: 100%; background: linear-gradient(90deg, var(--luz), #ff7a3d); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+.sv-libres { margin: 0 0 18px; color: var(--tenue); font-size: 14px; }
+.sv-libres b { color: var(--texto); font-size: 18px; }
+.sv-feed { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.sv-feed li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--noche-2); border: 1px solid var(--linea); font-size: 13.5px; color: var(--tenue); animation: evento .5s cubic-bezier(.2, .8, .2, 1); }
+.sv-feed li b { color: var(--texto); }
+.sv-feed time { margin-left: auto; font-size: 12px; }
