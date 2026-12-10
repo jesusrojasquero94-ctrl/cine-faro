@@ -2,7 +2,7 @@
   "name": "Cine Faro",
   "short_name": "Cine Faro",
   "lang": "es",
-  "start_url": "./",
+  "start_url": "faro.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#07080c",

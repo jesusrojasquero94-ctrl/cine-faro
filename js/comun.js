@@ -34,14 +34,14 @@ const PAGINAS = [
   ['eventos.html', 'Eventos'],
   ['contacto.html', 'Contacto'],
 ];
-const actual = location.pathname.split('/').pop() || 'index.html';
+const actual = location.pathname.split('/').pop() || 'faro.html';
 
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 6h6l2 6h-10z" fill="currentColor"/><path d="M15 13h10l3 21H12z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14.2 21h11.6M13.3 28h13.4" stroke="currentColor" stroke-width="2"/><path d="M25 8l13-5v10zM15 8L2 3v10z" fill="currentColor" opacity=".35"/></svg>`;
 
 document.body.insertAdjacentHTML('afterbegin', `
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="barra ${document.body.dataset.pagina === 'inicio' ? '' : 'solida fija'}" id="barra">
-  <a class="marca" href="./" aria-label="Cine Faro, inicio">${LOGO}<span>CINE<b>FARO</b></span></a>
+  <a class="marca" href="faro.html" aria-label="Cine Faro, inicio">${LOGO}<span>CINE<b>FARO</b></span></a>
   <nav class="menu" id="menu" aria-label="Principal">
     ${PAGINAS.map(([h, t]) => `<a href="${h}" ${actual === h || (h === 'cartelera.html' && actual === 'pelicula.html') ? 'aria-current="page"' : ''}>${t}</a>`).join('')}
     <button class="boton boton-luz solo-movil" data-abrir-taquilla>Comprar entradas</button>
@@ -53,7 +53,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 document.body.insertAdjacentHTML('beforeend', `
 <footer class="pie">
   <div class="pie-columnas">
-    <div><a class="marca" href="./">${LOGO}<span>CINE<b>FARO</b></span></a><p>${esc(SALA.direccion)}<br>${esc(SALA.ciudad)}<br>${esc(SALA.horario)}</p></div>
+    <div><a class="marca" href="faro.html">${LOGO}<span>CINE<b>FARO</b></span></a><p>${esc(SALA.direccion)}<br>${esc(SALA.ciudad)}<br>${esc(SALA.horario)}</p></div>
     <div><b>Cine</b>${PAGINAS.slice(0, 4).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
     <div><b>Para ti</b>${PAGINAS.slice(4).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
     <div><b>Escríbenos</b><a href="${wa('Hola, tengo una pregunta sobre Cine Faro.')}" target="_blank" rel="noopener">WhatsApp</a><a href="contacto.html#preguntas">Preguntas frecuentes</a></div>
