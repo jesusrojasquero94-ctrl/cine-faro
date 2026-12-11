@@ -1,0 +1,17 @@
+{
+  "name": "Concepto para Cines Unidos · Qiu Agency",
+  "short_name": "Concepto cine",
+  "description": "Propuesta de diseño no oficial de Qiu Agency: mira el tráiler desde tu butaca en 3D.",
+  "lang": "es-VE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
+  "icons": [
+    { "src": "concepto/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "concepto/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "concepto/icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "concepto/icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
